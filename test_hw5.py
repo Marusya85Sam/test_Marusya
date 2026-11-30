@@ -6,7 +6,7 @@ from homework_5.plane import Plane
 
 
 def test_homework():
-    # 1. Проверяем базовый транспорт и запуск без топлива
+    # 1
     v = Vehicle(weight=1000, fuel=0, fuel_consumption=10)
     try:
         v.start()
@@ -14,7 +14,7 @@ def test_homework():
     except LowFuelError:
         print("1. LowFuelError сработал верно!")
 
-    # 2. Проверяем заправку, запуск и поездку
+    # 2
     v.fuel = 50
     v.start()
     assert v.started is True
@@ -22,7 +22,7 @@ def test_homework():
     assert v.fuel == 10
     print("2. Запуск и поездка работают верно!")
 
-    # 3. Проверяем нехватку топлива на дистанцию
+    # 3
     try:
         v.move(2)  # нужно 20 литров, а есть только 10
         assert False, "Ошибка: должен был сработать NotEnoughFuel"
@@ -37,24 +37,24 @@ def test_homework():
     assert car.engine.pistons == 4
     print("4. Car и Engine работают верно!")
 
-    # 5. Проверяем самолет, погрузку, перегруз и разгрузку
+    # 5
     plane = Plane(weight=5000, fuel=500, fuel_consumption=50, max_cargo=1000)
     plane.load_cargo(600)
     assert plane.cargo == 600
 
     try:
-        plane.load_cargo(500)  # 600 + 500 = 1100 > 1000
+        plane.load_cargo(500)
         assert False, "Ошибка: должен был сработать CargoOverload"
     except CargoOverload:
-        assert plane.cargo == 600  # груз не должен был измениться
+        assert plane.cargo == 600
         print("5. CargoOverload сработал верно!")
 
     unloaded = plane.remove_all_cargo()
     assert unloaded == 600
     assert plane.cargo == 0
-    print("6. Разгрузка самолета работает верно!")
+    print("6. Разгрузка работает верно")
 
-    print("\nВСЕ ПРОВЕРКИ ПРОЙДЕНЫ УСПЕШНО!")
+    print("\nВсе прекрасно!")
 
 
 if __name__ == "__main__":
